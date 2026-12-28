@@ -2,6 +2,7 @@
 node_modules/
 
 # Laravel backend generated files and secrets
+vendor/
 backend/.env
 backend/.env.*
 !backend/.env.example
