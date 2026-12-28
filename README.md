@@ -1,6 +1,6 @@
 # FlipPlay
 
-FlipPlay adalah aplikasi katalog hiburan digital yang dikembangkan selama praktikum Pemrograman Web Modul 1–6 di Program Studi Informatika, Universitas Muhammadiyah Malang. Aplikasi menyediakan katalog Anime, Drama, Manga, dan Light Novel, serta Creator Studio untuk pengelolaan konten.
+FlipPlay adalah aplikasi katalog hiburan digital yang dikembangkan selama praktikum Pemrograman Web Modul 1–6 . Aplikasi menyediakan katalog Anime, Drama, Manga, dan Light Novel, serta Creator Studio untuk pengelolaan konten.
 
 Frontend berbasis HTML, Tailwind CSS, dan JavaScript terintegrasi dengan Laravel REST API dan database MySQL.
 
@@ -277,17 +277,6 @@ Salin nilai `access_token` dari respons login ke variabel `token`. Gunakan token
 | Upload poster dengan tipe file tidak valid atau ukuran lebih dari 2 MB | HTTP 422 |
 | Hapus media dengan token creator | HTTP 200 |
 
-Skenario tersebut merupakan panduan pengujian, bukan laporan hasil pengujian aktual. Untuk Development Challenge UAP, buat Postman Collection berisi endpoint yang digunakan atau ditambahkan dan demonstrasikan setiap request yang tercantum.
-
-## Penanganan Kendala Umum
-
-- API tidak dapat diakses: periksa MySQL, backend Laravel, base URL frontend, serta konfigurasi CORS.
-- Error koneksi database: periksa `DB_CONNECTION`, nama database, port, dan kredensial dalam `.env`.
-- Token tidak valid: lakukan login ulang dan gunakan token terbaru.
-- Gambar poster tidak tampil: periksa file public storage, nilai APP_URL, dan symbolic link dari `php artisan storage:link`.
-- Perubahan konfigurasi tidak terbaca: jalankan `php artisan optimize:clear`.
-- CSS tidak diperbarui: jalankan `npm run build:css` dari root repository.
-
 ## Status Pengembangan
 
 Project ini merupakan hasil pengembangan Modul 1–6 dan menjadi dasar pengerjaan Development Challenge UAP.
@@ -297,4 +286,4 @@ Project ini merupakan hasil pengembangan Modul 1–6 dan menjadi dasar pengerjaa
 - Form kontak masih melakukan validasi secara lokal dan belum mengirim pesan ke server.
 - Filter Binge Mode belum digunakan karena database belum memiliki atribut jumlah episode.
 
-README akan diperbarui setelah UAP dengan deskripsi fitur challenge yang benar-benar dikembangkan serta kendala atau bagian yang belum selesai, jika ada.
+README akan diperbarui setelah UAP yaw...
