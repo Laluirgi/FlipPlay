@@ -14,5 +14,5 @@ backend/bootstrap/cache/*.php
 # OS / editor
 .DS_Store
 Thumbs.db
-.vscode/*
-!.vscode/settings.json
+.vscode/
+
