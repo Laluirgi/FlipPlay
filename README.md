@@ -300,4 +300,51 @@ Project ini merupakan hasil pengembangan Modul 1–6 dan menjadi dasar pengerjaa
 - Form kontak masih melakukan validasi secara lokal dan belum mengirim pesan ke server.
 - Filter Binge Mode belum digunakan karena database belum memiliki atribut jumlah episode.
 
-README akan diperbarui setelah UAP yaw...
+## Development Challenge UAP
+
+Pada Development Challenge UAP, FlipPlay dikembangkan dengan
+penambahan fitur Rating Media yang memungkinkan pengguna
+memberikan penilaian terhadap media yang tersedia pada katalog.
+
+Rating bersifat individual berdasarkan pengguna yang sedang
+terautentikasi. Setiap pengguna dapat memberikan satu rating
+pada setiap media, serta mengubah dan menghapus rating
+miliknya sendiri.
+
+### Fitur Tambahan UAP
+
+- Memberikan rating pada media di katalog FlipPlay.
+- Menampilkan rating milik pengguna yang sedang login.
+- Mengedit rating yang telah diberikan.
+- Menghapus rating yang telah diberikan.
+- Menyimpan rating secara independen untuk setiap pengguna.
+- Mengintegrasikan fitur rating dengan Laravel REST API.
+- Menggunakan JWT Authentication untuk menentukan identitas pengguna.
+- Memvalidasi nilai rating pada backend.
+- Mencegah duplikasi rating pada media yang sama oleh pengguna yang sama.
+
+### Kategori Rating
+
+| Nilai | Keterangan |
+| --- | --- |
+| 1 | Sangat Buruk |
+| 2 | Buruk |
+| 3 | Cukup |
+| 4 | Baik |
+| 5 | Sangat Baik |
+
+### Alur Fitur Rating
+
+1. Pengguna melakukan login untuk memperoleh token JWT.
+2. Pengguna membuka katalog FlipPlay.
+3. Pengguna memilih tombol Rating Saya pada media.
+4. Frontend mengirim request GET untuk mengambil rating pengguna.
+5. Backend memeriksa autentikasi dan mencari rating berdasarkan
+   identitas pengguna serta media yang dipilih.
+6. Pengguna memilih salah satu kategori rating.
+7. Frontend mengirim request POST jika rating belum tersedia,
+   atau PATCH jika rating sudah tersedia.
+8. Backend memvalidasi input dan menyimpan data ke tabel ratings.
+9. Backend mengembalikan respons JSON.
+10. Frontend memperbarui tampilan rating berdasarkan respons API.
+11. Pengguna dapat menghapus rating melalui request DELETE.
