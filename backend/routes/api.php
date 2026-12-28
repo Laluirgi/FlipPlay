@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\UserMediaController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\RatingController;
 
 // ===============================================
 // 1. JWT AUTHENTICATION
@@ -58,6 +59,18 @@ Route::middleware('auth:api')->group(function () {
         '/users/{user}/media/{media}',
         [UserMediaController::class, 'detach']
     );
+
+    Route::get('/media/{medium}/rating',
+        [RatingController::class, 'show']);
+
+    Route::post('/media/{medium}/rating',
+        [RatingController::class, 'store']);
+
+    Route::patch('/media/{medium}/rating',
+        [RatingController::class, 'update']);
+
+    Route::delete('/media/{medium}/rating',
+        [RatingController::class, 'destroy']);
 
 });
 

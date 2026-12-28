@@ -353,6 +353,296 @@
 
     return card;
 }
+function ratingAction(media) {
+    return {
+        label: "Rating Saya",
+        className: "fp-btn fp-secondary",
+        onClick: () => openRatingDialog(media)
+    };
+}
+
+async function openRatingDialog(media) {
+
+    // Pengguna harus login terlebih dahulu
+    if (!getToken()) {
+        navigate(
+            "#login",
+            "Silakan login untuk memberikan rating."
+        );
+        return;
+    }
+
+    const endpoint = `/media/${media.id}/rating`;
+
+    const dialog = document.createElement("dialog");
+    dialog.className = "fp-rating-dialog";
+    dialog.setAttribute(
+        "aria-labelledby",
+        "rating-dialog-title"
+    );
+
+    dialog.innerHTML = `
+        <form class="fp-form">
+
+            <h2 id="rating-dialog-title">Rating Saya</h2>
+
+            <p class="fp-rating-media"></p>
+
+            <label>
+                Pilih rating
+
+                <select name="rating" required>
+                    <option value="">Pilih penilaian</option>
+                    <option value="1">Sangat Buruk</option>
+                    <option value="2">Buruk</option>
+                    <option value="3">Cukup</option>
+                    <option value="4">Baik</option>
+                    <option value="5">Sangat Baik</option>
+                </select>
+            </label>
+
+            <p class="fp-rating-status"
+               role="status"
+               aria-live="polite"></p>
+
+            <button type="submit"
+                    class="fp-btn rating-save">
+                Simpan Rating
+            </button>
+
+            <button type="button"
+                    class="fp-btn fp-danger rating-delete"
+                    hidden>
+                Hapus Rating
+            </button>
+
+            <button type="button"
+                    class="fp-btn fp-secondary rating-close">
+                Tutup
+            </button>
+
+        </form>
+    `;
+
+    dialog.querySelector(".fp-rating-media").textContent =
+        media.title;
+
+    const form = dialog.querySelector("form");
+    const select = form.elements.rating;
+
+    const saveButton =
+        dialog.querySelector(".rating-save");
+
+    const deleteButton =
+        dialog.querySelector(".rating-delete");
+
+    const closeButton =
+        dialog.querySelector(".rating-close");
+
+    const status =
+        dialog.querySelector(".fp-rating-status");
+
+    let currentRating = null;
+    let loaded = false;
+    let busy = false;
+
+    const sessionToken = getToken();
+
+    // Menampilkan pesan
+    function setMessage(message, isError = false) {
+        status.textContent = message;
+        status.classList.toggle("rating-error", isError);
+    }
+
+    // Mengatur loading state
+    function setBusy(value) {
+        busy = value;
+
+        select.disabled = busy || !loaded;
+        saveButton.disabled = busy || !loaded;
+        deleteButton.disabled = busy || !loaded;
+        closeButton.disabled = busy;
+
+        deleteButton.hidden =
+            !loaded || currentRating === null;
+    }
+
+    // Menyesuaikan tampilan dengan rating pengguna
+    function renderRating() {
+
+        select.value = currentRating
+            ? String(currentRating.rating)
+            : "";
+
+        saveButton.textContent = currentRating
+            ? "Simpan Perubahan"
+            : "Simpan Rating";
+
+        deleteButton.hidden = currentRating === null;
+    }
+
+    // Memastikan akun tidak berubah selama dialog terbuka
+    function checkSession() {
+
+        if (getToken() === sessionToken) {
+            return true;
+        }
+
+        loaded = false;
+
+        setMessage(
+            "Sesi berubah. Tutup lalu buka kembali rating.",
+            true
+        );
+
+        return false;
+    }
+
+    // Menutup dialog
+    closeButton.addEventListener("click", () => {
+        dialog.close();
+    });
+
+    dialog.addEventListener("close", () => {
+        dialog.remove();
+    }, { once: true });
+
+    dialog.addEventListener("cancel", (event) => {
+        if (busy) {
+            event.preventDefault();
+        }
+    });
+
+    // CREATE dan UPDATE rating
+    form.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        if (busy || !loaded) return;
+
+        if (!checkSession()) {
+            setBusy(false);
+            return;
+        }
+
+        setBusy(true);
+        setMessage("Menyimpan rating...");
+
+        try {
+
+            const result = await apiFetch(endpoint, {
+                method: currentRating ? "PATCH" : "POST",
+                protectedRoute: true,
+
+                body: {
+                    rating: Number(select.value)
+                }
+            });
+
+            if (!checkSession()) return;
+
+            currentRating = result.data;
+
+            renderRating();
+            setMessage(result.message);
+
+        } catch (error) {
+
+            setMessage(
+                error.errors?.rating?.[0] || error.message,
+                true
+            );
+
+        } finally {
+
+            setBusy(false);
+
+        }
+    });
+
+    // DELETE rating
+    deleteButton.addEventListener("click", async () => {
+
+        if (busy || !loaded || !currentRating) return;
+
+        if (!checkSession()) {
+            setBusy(false);
+            return;
+        }
+
+        if (!window.confirm("Hapus rating media ini?")) {
+            return;
+        }
+
+        setBusy(true);
+        setMessage("Menghapus rating...");
+
+        try {
+
+            const result = await apiFetch(endpoint, {
+                method: "DELETE",
+                protectedRoute: true
+            });
+
+            if (!checkSession()) return;
+
+            currentRating = null;
+
+            renderRating();
+            setMessage(result.message);
+
+        } catch (error) {
+
+            setMessage(error.message, true);
+
+        } finally {
+
+            setBusy(false);
+
+        }
+    });
+
+    // Membuka dialog
+    document.body.append(dialog);
+    dialog.showModal();
+
+    // GET rating milik pengguna yang sedang login
+    setBusy(true);
+    setMessage("Memuat rating...");
+
+    try {
+
+        const result = await apiFetch(endpoint, {
+            protectedRoute: true
+        });
+
+        if (!checkSession()) return;
+
+        currentRating = result.data;
+        loaded = true;
+
+        renderRating();
+
+        setMessage(
+            currentRating
+                ? "Kamu sudah memberikan rating."
+                : "Kamu belum memberikan rating."
+        );
+
+    } catch (error) {
+
+        setMessage(
+            error.message +
+            " Tutup dan buka kembali untuk mencoba lagi.",
+            true
+        );
+
+    } finally {
+
+        setBusy(false);
+
+    }
+}
 
     // 12. Fungsi yang dapat digunakan home.js dan catalog.js
     window.FlipPlay = {
@@ -364,7 +654,10 @@
         clearSession,
         navigate,
         getAllMedia,
-        createMediaCard
+        createMediaCard,
+        ratingAction
     };
 
 })();
+
+// NIM: 202410370110404

@@ -143,7 +143,13 @@
         grid.replaceChildren();
 
         filtered.forEach((item) => {
-            grid.append(FP.createMediaCard(item));
+
+            grid.append(
+                FP.createMediaCard(item, [
+                    FP.ratingAction(item)
+                ])
+            );
+
         });
     }
 

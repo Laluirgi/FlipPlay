@@ -246,7 +246,13 @@
             if (version !== homeVersion) return;
 
             items.forEach((media) => {
-                grid.append(FP.createMediaCard(media));
+
+                grid.append(
+                    FP.createMediaCard(media, [
+                        FP.ratingAction(media)
+                    ])
+                );
+
             });
 
             setStatus(
