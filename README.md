@@ -1,5 +1,7 @@
-# FlipPlay
-<img width="640" height="480" alt="final_duet" src="https://github.com/user-attachments/assets/d1bb0e90-c456-4728-8cd3-77ca0178f292" />
+<h1 align="center">FlipPlay</h1>
+<p align="center">
+<img width="500" height="300" alt="final_duet" src="https://github.com/user-attachments/assets/d1bb0e90-c456-4728-8cd3-77ca0178f292" />
+</p>
 
 FlipPlay adalah aplikasi katalog hiburan digital yang dikembangkan selama praktikum Pemrograman Web Modul 1–6 . Aplikasi menyediakan katalog Anime, Drama, Manga, dan Light Novel, serta Creator Studio untuk pengelolaan konten.
 
