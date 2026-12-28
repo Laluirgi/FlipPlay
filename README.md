@@ -1,5 +1,5 @@
 # FlipPlay
-
+C:\Users\Lalu Irgi Nabil F\VSCode_Folder\FlipPlay\src\background\final_duet.gif
 FlipPlay adalah aplikasi katalog hiburan digital yang dikembangkan selama praktikum Pemrograman Web Modul 1–6 . Aplikasi menyediakan katalog Anime, Drama, Manga, dan Light Novel, serta Creator Studio untuk pengelolaan konten.
 
 Frontend berbasis HTML, Tailwind CSS, dan JavaScript terintegrasi dengan Laravel REST API dan database MySQL.
