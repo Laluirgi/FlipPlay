@@ -280,6 +280,17 @@ Salin nilai `access_token` dari respons login ke variabel `token`. Gunakan token
 | Upload poster dengan tipe file tidak valid atau ukuran lebih dari 2 MB | HTTP 422 |
 | Hapus media dengan token creator | HTTP 200 |
 
+### Import Postman Collection
+
+File pengujian API tersedia pada folder `postman/`:
+
+- `flipplay.postman_collection.json`
+- `FlipPlay_Local.postman_environment.json`
+
+Import kedua file tersebut ke Postman, aktifkan
+environment FlipPlay Local, lalu lakukan login untuk
+memperoleh token JWT sebelum menguji endpoint terproteksi.
+
 ## Status Pengembangan
 
 Project ini merupakan hasil pengembangan Modul 1–6 dan menjadi dasar pengerjaan Development Challenge UAP.
