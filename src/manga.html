@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlipPlay — Katalog</title>
+
+    <link rel="stylesheet" href="./output.css">
+
+    <script src="./script.js" defer></script>
+    <script src="./catalog.js" defer></script>
+</head>
+
+<body class="fp-site" data-category="manga">
+
+    <!-- NAVBAR -->
+    <header class="fp-header">
+        <nav class="fp-shell fp-nav" aria-label="Navigasi utama">
+
+            <a class="fp-brand" href="./index.html#home">
+                <span class="fp-brand-mark" aria-hidden="true">▶</span>
+                FlipPlay
+            </a>
+
+            <div class="fp-links">
+
+                <a href="./index.html#home">Home</a>
+
+                <a href="./anime.html" data-nav-category="anime">
+                    Anime
+                </a>
+
+                <a href="./drama.html" data-nav-category="drama">
+                    Drama
+                </a>
+
+                <a href="./manga.html" data-nav-category="manga">
+                    Manga
+                </a>
+
+                <a href="./light-novel.html"
+                   data-nav-category="light-novel">
+                    Light Novel
+                </a>
+
+            </div>
+
+            <div class="fp-account">
+
+                <span id="catalog-user" hidden></span>
+
+                <a id="catalog-login"
+                   href="./index.html#login"
+                   class="fp-btn fp-secondary">
+                    Login
+                </a>
+
+                <a id="catalog-studio"
+                   href="./index.html#creator-studio"
+                   class="fp-btn" hidden>
+                    Creator Studio
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="fp-shell">
+
+        <!-- CATEGORY HERO -->
+        <section class="fp-catalog-hero">
+
+            <div>
+
+                <a href="./index.html#content" class="fp-back">
+                    ← Semua kategori
+                </a>
+
+                <h1 id="catalog-title">Katalog</h1>
+
+                <p id="catalog-subtitle">
+                    Temukan cerita favoritmu di FlipPlay.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SEARCH DAN FILTER -->
+        <section class="fp-section">
+
+            <div class="fp-toolbar">
+
+                <div>
+
+                    <label id="catalog-search-label"
+                           for="catalog-search">
+                        Cari judul
+                    </label>
+
+                    <input id="catalog-search"
+                           class="fp-search"
+                           type="search"
+                           placeholder="Masukkan judul...">
+
+                </div>
+
+                <div id="aura-controls">
+
+                    <p class="fp-filter-label">Filter Aura</p>
+
+                    <div class="fp-filters">
+
+                        <button type="button"
+                                data-aura="all"
+                                aria-pressed="true"
+                                class="aura-btn">
+                            ✨ All Vibes
+                        </button>
+
+                        <button type="button"
+                                data-aura="energy"
+                                aria-pressed="false"
+                                class="aura-btn">
+                            ⚡ High Energy
+                        </button>
+
+                        <button type="button"
+                                data-aura="melancholy"
+                                aria-pressed="false"
+                                class="aura-btn">
+                            🌙 Melancholy
+                        </button>
+
+                        <button type="button"
+                                data-aura="binge"
+                                aria-pressed="false"
+                                class="aura-btn" hidden>
+                            🍿 Binge Mode
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- LOADING STATE -->
+            <div id="loading-state"
+                 class="fp-state fp-loading" role="status">
+
+                <p>Sedang memuat konten...</p>
+
+            </div>
+
+            <!-- ERROR STATE -->
+            <div id="error-state"
+                 class="fp-state fp-state-error hidden" role="alert">
+
+                <h3>Data gagal dimuat</h3>
+
+                <p id="error-message"></p>
+
+                <button id="retry-button" type="button"
+                        class="fp-btn fp-danger">
+                    Coba lagi
+                </button>
+
+            </div>
+
+            <!-- HASIL KATALOG -->
+            <p id="result-count"
+               class="fp-result-count" role="status">
+                Menyiapkan data...
+            </p>
+
+            <div id="catalog-grid" class="fp-grid"></div>
+
+            <!-- EMPTY STATE -->
+            <div id="empty-state" class="fp-state hidden">
+
+                <h3 id="empty-title">Tidak ada hasil yang cocok</h3>
+
+                <p id="empty-copy">
+                    Coba kata kunci atau filter Aura lain.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="fp-footer">
+
+        <div class="fp-shell fp-footer-inner">
+
+            <a class="fp-brand" href="./index.html#home">
+                <span class="fp-brand-mark" aria-hidden="true">▶</span>
+                FlipPlay
+            </a>
+
+            <p>© 2026 FlipPlay. Semua hak dilindungi.</p>
+
+            <a href="./index.html#home">
+                Kembali ke Home
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

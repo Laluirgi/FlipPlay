@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay — Temukan hiburanmu</title>
+    <link rel="stylesheet" href="./output.css">
+    <script src="./script.js" defer></script>
+    <script src="./home.js" defer></script>
+</head>
+
+<body class="fp-site">
+
+    <!-- NAVBAR -->
+    <header class="fp-header">
+        <nav class="fp-shell fp-nav" aria-label="Navigasi utama">
+
+            <a href="#home" class="fp-brand">
+                <span class="fp-brand-mark" aria-hidden="true">▶</span>
+                FlipPlay
+            </a>
+
+            <div class="fp-links">
+                <a href="#home">Home</a>
+                <a href="#content">Explore</a>
+                <a href="#latest-content">Katalog</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="fp-account">
+                <span id="user-info" hidden></span>
+
+                <a id="login-link" href="#login"
+                   class="fp-btn fp-secondary">
+                    Login
+                </a>
+
+                <a id="register-link" href="#register" class="fp-btn">
+                    Register
+                </a>
+
+                <a id="creator-link" href="#creator-studio"
+                   class="fp-btn" hidden>
+                    Creator Studio
+                </a>
+
+                <button id="logout-btn" type="button"
+                        class="fp-btn fp-danger" hidden>
+                    Logout
+                </button>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- NOTIFIKASI SESI -->
+    <div class="fp-shell">
+        <p id="app-message" class="fp-notice"
+           role="status" hidden></p>
+    </div>
+
+    <!-- HALAMAN LOGIN -->
+    <section id="login-view" class="fp-auth-page" hidden>
+
+        <div class="fp-auth-art" aria-hidden="true"></div>
+
+        <form id="login-form" class="fp-form" novalidate>
+
+            <h2>Selamat datang kembali</h2>
+
+            <p class="fp-muted">
+                Masuk untuk mengakses akun FlipPlay.
+            </p>
+
+            <label>
+                Email
+                <input type="email" name="email"
+                       autocomplete="email"
+                       placeholder="nama@email.com">
+                <small class="fp-error" data-error="email"></small>
+            </label>
+
+            <label>
+                Password
+                <input type="password" name="password"
+                       autocomplete="current-password"
+                       placeholder="Masukkan password">
+                <small class="fp-error" data-error="password"></small>
+            </label>
+
+            <p class="fp-feedback" role="status"></p>
+
+            <button type="submit" class="fp-btn">Login</button>
+
+            <p class="fp-muted">
+                Belum memiliki akun?
+                <a href="#register">Daftar di sini</a>
+            </p>
+
+        </form>
+
+    </section>
+
+    <!-- HALAMAN REGISTER -->
+    <section id="register-view" class="fp-auth-page" hidden>
+
+        <div class="fp-auth-art" aria-hidden="true"></div>
+
+        <form id="register-form" class="fp-form" novalidate>
+
+            <h2>Buat akun FlipPlay</h2>
+
+            <p class="fp-muted">
+                Daftar sebagai pengguna FlipPlay.
+            </p>
+
+            <label>
+                Nama
+                <input type="text" name="name"
+                       autocomplete="name" placeholder="Nama lengkap">
+                <small class="fp-error" data-error="name"></small>
+            </label>
+
+            <label>
+                Email
+                <input type="email" name="email"
+                       autocomplete="email" placeholder="nama@email.com">
+                <small class="fp-error" data-error="email"></small>
+            </label>
+
+            <label>
+                Password
+                <input type="password" name="password"
+                       autocomplete="new-password">
+                <small class="fp-error" data-error="password"></small>
+            </label>
+
+            <label>
+                Konfirmasi Password
+                <input type="password" name="password_confirmation"
+                       autocomplete="new-password">
+                <small class="fp-error"
+                       data-error="password_confirmation"></small>
+            </label>
+
+            <p class="fp-feedback" role="status"></p>
+
+            <button type="submit" class="fp-btn">Register</button>
+
+            <p class="fp-muted">
+                Sudah memiliki akun?
+                <a href="#login">Login di sini</a>
+            </p>
+
+        </form>
+
+    </section>
+
+    <!-- CREATOR STUDIO -->
+    <section id="creator-view" class="fp-shell fp-section" hidden>
+
+        <div class="fp-section-head fp-studio-title">
+
+            <div>
+                <h1 class="fp-heading">Creator Studio</h1>
+                <p>Kelola konten dan poster yang tampil pada katalog FlipPlay.</p>
+            </div>
+
+            <a href="#latest-content" class="fp-btn fp-secondary">
+                Lihat katalog ↗
+            </a>
+
+        </div>
+
+        <p id="studio-status" class="fp-feedback" role="status"></p>
+
+        <div id="studio-panel" hidden>
+
+            <div class="fp-two-cols">
+
+                <!-- FORM TAMBAH KONTEN -->
+                <form id="media-form" class="fp-form" novalidate>
+
+                    <h2>Tambah konten</h2>
+
+                    <label>
+                        Judul
+                        <input type="text" name="title"
+                               placeholder="Judul media">
+                        <small class="fp-error" data-error="title"></small>
+                    </label>
+
+                    <label>
+                        Jenis media
+                        <select name="type">
+                            <option value="">Pilih jenis media</option>
+                            <option value="anime">Anime</option>
+                            <option value="drama">Drama</option>
+                            <option value="manga">Manga</option>
+                            <option value="light_novel">Light Novel</option>
+                        </select>
+                        <small class="fp-error" data-error="type"></small>
+                    </label>
+
+                    <label>
+                        Genre
+                        <input type="text" name="genre"
+                               placeholder="Action, Adventure">
+                        <small class="fp-error" data-error="genre"></small>
+                    </label>
+
+                    <label>
+                        Tahun rilis
+                        <input type="number" name="release_year"
+                               placeholder="2026">
+                        <small class="fp-error"
+                               data-error="release_year"></small>
+                    </label>
+
+                    <label>
+                        Deskripsi
+                        <textarea name="description" rows="4"
+                                  placeholder="Tulis sinopsis singkat..."></textarea>
+                        <small class="fp-error"
+                               data-error="description"></small>
+                    </label>
+
+                    <p class="fp-feedback" role="status"></p>
+
+                    <button type="submit" class="fp-btn">
+                        Tambah konten
+                    </button>
+                </form>
+
+                <!-- FORM UPLOAD POSTER -->
+                <form id="poster-form" class="fp-form"
+                      enctype="multipart/form-data" novalidate>
+
+                    <h2>Upload poster</h2>
+
+                    <label>
+                        Pilih konten
+                        <select id="poster-media-id" name="media_id">
+                            <option value="">Pilih konten</option>
+                        </select>
+                        <small class="fp-error" data-error="media_id"></small>
+                    </label>
+
+                    <label>
+                        File poster
+                        <input type="file" name="poster"
+                               accept=".jpg,.jpeg,.png,.webp">
+                        <small class="fp-error" data-error="poster"></small>
+                    </label>
+
+                    <p class="fp-muted">
+                        JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
+                    </p>
+
+                    <p class="fp-feedback" role="status"></p>
+
+                    <button type="submit" class="fp-btn">
+                        Upload poster
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="fp-studio-list">
+                <h2 class="fp-heading">Daftar konten</h2>
+                <div id="studio-grid" class="fp-grid"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HOME -->
+    <main id="home-view">
+
+        <!-- HERO -->
+        <section id="home" class="fp-shell fp-hero-wrap">
+
+            <div class="fp-hero">
+
+                <img src="./background/final_duet.gif"
+                     alt="" fetchpriority="high">
+
+                <div class="fp-hero-content">
+
+                    <p class="fp-kicker">
+                        Temukan hiburan sesuai mood
+                    </p>
+
+                    <h1>
+                        Beragam cerita.<br>
+                        <span>Satu tempat.</span>
+                    </h1>
+
+                    <p>
+                        Eksplorasi dunia anime, drama, manga, dan
+                        light novel. Temukan cerita favoritmu
+                        dalam katalog FlipPlay.
+                    </p>
+
+                    <div class="fp-hero-actions">
+                        <a href="#content" class="fp-btn">
+                            Jelajahi kategori →
+                        </a>
+
+                        <a href="#latest-content"
+                           class="fp-btn fp-secondary">
+                            Lihat katalog
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- KATEGORI -->
+        <section id="content" class="fp-shell fp-section">
+
+            <div class="fp-section-head">
+                <div>
+                    <h2 class="fp-heading">Jelajahi kategori</h2>
+                    <p>Pilih jenis hiburan yang ingin kamu temukan.</p>
+                </div>
+            </div>
+
+            <div class="fp-category-grid">
+
+                <a href="./anime.html" class="fp-category-card">
+
+                    <img src="./images/frieren.png" alt="" loading="lazy">
+
+                    <div class="fp-category-content">
+                        <div>
+                            <h3>Anime</h3>
+                            <p>Serial & film animasi</p>
+                        </div>
+                        <span class="fp-category-arrow"
+                              aria-hidden="true">↗</span>
+                    </div>
+
+                </a>
+
+                <a href="./drama.html" class="fp-category-card">
+
+                    <img src="./images/gotham.png" alt="" loading="lazy">
+
+                    <div class="fp-category-content">
+                        <div>
+                            <h3>Drama</h3>
+                            <p>Serial & cerita menarik</p>
+                        </div>
+                        <span class="fp-category-arrow"
+                              aria-hidden="true">↗</span>
+                    </div>
+
+                </a>
+
+                <a href="./manga.html" class="fp-category-card">
+
+                    <img src="./images/berserk.png" alt="" loading="lazy">
+
+                    <div class="fp-category-content">
+                        <div>
+                            <h3>Manga</h3>
+                            <p>Komik & petualangan</p>
+                        </div>
+                        <span class="fp-category-arrow"
+                              aria-hidden="true">↗</span>
+                    </div>
+
+                </a>
+
+                <a href="./light-novel.html" class="fp-category-card">
+
+                    <img src="./images/mushoko_tensei.png"
+                         alt="" loading="lazy">
+
+                    <div class="fp-category-content">
+                        <div>
+                            <h3>Light Novel</h3>
+                            <p>Cerita & dunia imajinasi</p>
+                        </div>
+                        <span class="fp-category-arrow"
+                              aria-hidden="true">↗</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- KATALOG LARAVEL API -->
+        <section id="latest-content" class="fp-shell fp-section">
+
+            <div class="fp-section-head">
+                <div>
+                    <h2 class="fp-heading">Katalog FlipPlay</h2>
+                    <p>Konten terbaru yang tersedia di FlipPlay.</p>
+                </div>
+
+                <button id="refresh-media"
+                        class="fp-btn fp-secondary" type="button">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <p id="home-status" class="fp-feedback" role="status"></p>
+
+            <div id="home-grid" class="fp-grid"></div>
+
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="fp-shell fp-section">
+
+            <div class="fp-about">
+
+                <h2 class="fp-heading">Tentang FlipPlay</h2>
+
+                <p>
+                    FlipPlay adalah platform katalog hiburan digital
+                    yang menggabungkan Anime, Drama, Manga, dan Light Novel.
+                    Jelajahi judul, genre, tahun rilis, dan poster
+                    dalam satu platform.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="fp-shell fp-section fp-contact">
+
+            <div class="fp-contact-copy">
+
+                <h2 class="fp-heading">Hubungi kami</h2>
+
+                <p>
+                    Ingin memberikan saran atau pertanyaan seputar FlipPlay?
+                </p>
+
+                <p class="fp-muted">
+                    Form ini merupakan simulasi validasi pesan
+                    dan belum mengirimkannya ke server.
+                </p>
+
+            </div>
+
+            <form id="contact-form" class="fp-form">
+
+                <div class="fp-contact-grid">
+
+                    <label>
+                        Nama
+                        <input id="nama" name="nama" type="text"
+                               placeholder="Nama lengkap">
+                    </label>
+
+                    <label>
+                        Email
+                        <input id="email" name="email" type="email"
+                               placeholder="nama@email.com">
+                    </label>
+
+                </div>
+
+                <label>
+                    Pesan
+                    <textarea id="pesan" name="pesan" rows="4"
+                              placeholder="Tulis pesan..."></textarea>
+                </label>
+
+                <button type="submit" class="fp-btn">
+                    Kirim pesan →
+                </button>
+
+                <p id="contact-feedback"
+                   class="fp-feedback hidden" role="status"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="fp-footer">
+
+        <div class="fp-shell fp-footer-inner">
+
+            <a href="#home" class="fp-brand">
+                <span class="fp-brand-mark" aria-hidden="true">▶</span>
+                FlipPlay
+            </a>
+
+            <p>© 2026 FlipPlay. Semua hak dilindungi.</p>
+
+            <a href="#contact">Hubungi kami</a>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
